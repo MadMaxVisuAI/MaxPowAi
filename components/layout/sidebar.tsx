@@ -12,7 +12,7 @@ export function Sidebar() {
           <Zap className="h-4 w-4 text-primary-foreground" />
         </div>
         <Link href="/app" className="text-base font-bold text-foreground">
-          VideoForge
+          MateoVisuAI
         </Link>
       </div>
 

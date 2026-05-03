@@ -35,7 +35,7 @@ export function MobileNav() {
             </div>
             <SheetTitle className="text-base">
               <Link href="/app" onClick={() => setOpen(false)}>
-                VideoForge
+                MateoVisuAI
               </Link>
             </SheetTitle>
           </SheetHeader>

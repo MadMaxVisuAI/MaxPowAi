@@ -15,7 +15,7 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "VideoForge — AI Video Generation",
+  title: "MateoVisuAI — Generación de Video con IA",
   description: "Generate stunning AI videos in seconds",
 };
 
