@@ -18,10 +18,14 @@ export interface Video {
   user_id: string
   title: string
   prompt: string
+  model: string | null
+  aspect_ratio: string | null
   status: VideoStatus
   video_url: string | null
   thumbnail_url: string | null
   duration: number | null
+  fal_request_id: string | null
+  credits_used: number
   metadata: Record<string, unknown>
   created_at: string
   updated_at: string
