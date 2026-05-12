@@ -14,7 +14,7 @@ const FEATURES = [
   {
     icon: Sparkles,
     title: 'IA de última generación',
-    description: 'Powered by Kling AI v1.6 — uno de los modelos de video más avanzados del mundo.',
+    description: 'Modelos de video de última generación — resultados cinematográficos en segundos.',
   },
   {
     icon: Palette,
@@ -120,14 +120,12 @@ function Hero() {
       <div className="relative z-10 max-w-4xl mx-auto space-y-6">
         <Badge variant="outline" className="border-primary/40 text-primary bg-primary/10 gap-1.5 px-3 py-1">
           <Sparkles className="size-3" />
-          Powered by Kling AI v1.6
+          Generación de video con IA
         </Badge>
 
         <h1 className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.05] text-balance">
           Videos de IA para{' '}
-          <span
-            className="bg-gradient-to-r from-violet-400 via-purple-400 to-fuchsia-400 bg-clip-text text-transparent"
-          >
+          <span className="text-primary">
             tus redes sociales
           </span>
         </h1>
@@ -178,7 +176,7 @@ function Hero() {
               <span className="text-[10px] text-muted-foreground/50">mateovisu.ai/app/generate</span>
             </div>
           </div>
-          <div className="aspect-video bg-gradient-to-br from-violet-950/60 via-purple-950/40 to-background flex items-center justify-center">
+          <div className="aspect-video bg-gradient-to-br from-primary/10 via-black to-black flex items-center justify-center">
             <div className="text-center space-y-3">
               <div className="size-16 rounded-2xl border border-primary/30 bg-primary/10 flex items-center justify-center mx-auto">
                 <Video className="size-8 text-primary" />
@@ -431,7 +429,7 @@ function CTA() {
       <div className="relative z-10 mx-auto max-w-2xl text-center space-y-6">
         <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
           Empezá a crear videos{' '}
-          <span className="bg-gradient-to-r from-violet-400 to-fuchsia-400 bg-clip-text text-transparent">
+          <span className="text-primary">
             hoy mismo
           </span>
         </h2>

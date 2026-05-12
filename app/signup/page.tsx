@@ -61,7 +61,7 @@ export default function SignupPage() {
 
   if (success) {
     return (
-      <div className="flex min-h-screen items-center justify-center px-4">
+      <div className="flex min-h-screen items-center justify-center px-4 bg-black">
         <Card className="w-full max-w-sm text-center">
           <CardHeader>
             <CardTitle className="text-2xl">Revisá tu email</CardTitle>
@@ -81,10 +81,10 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4">
+    <div className="flex min-h-screen items-center justify-center px-4 bg-black">
       <Card className="w-full max-w-sm">
         <CardHeader className="space-y-1 text-center">
-          <CardTitle className="text-2xl font-bold">Crear cuenta</CardTitle>
+          <CardTitle className="text-2xl font-bold tracking-tight">Crear cuenta</CardTitle>
           <CardDescription>Empezá gratis con 30 créditos</CardDescription>
         </CardHeader>
 

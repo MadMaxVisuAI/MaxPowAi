@@ -34,8 +34,8 @@ export function SidebarNav({ onNavigate }: SidebarNavProps) {
             className={cn(
               'flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors',
               isActive
-                ? 'bg-primary/10 text-primary font-medium'
-                : 'text-muted-foreground hover:text-foreground hover:bg-accent'
+                ? 'bg-primary/[0.12] text-primary font-medium'
+                : 'text-muted-foreground hover:text-foreground hover:bg-muted'
             )}
           >
             <Icon className={cn('h-4 w-4', isActive && 'text-primary')} />

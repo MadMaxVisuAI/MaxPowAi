@@ -13,7 +13,7 @@ export async function Topbar() {
     .single()
 
   return (
-    <header className="h-14 shrink-0 border-b border-border flex items-center justify-between px-4 lg:px-6 bg-background/80 backdrop-blur-sm sticky top-0 z-10">
+    <header className="h-14 shrink-0 border-b border-border flex items-center justify-between px-4 lg:px-6 bg-black sticky top-0 z-10">
       <MobileNav />
 
       <div className="ml-auto flex items-center gap-3">

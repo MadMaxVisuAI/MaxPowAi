@@ -9,7 +9,7 @@ import { PLAN_METADATA, PACK_METADATA, type PlanKey } from '@/lib/plans'
 const PLAN_BADGE: Record<PlanKey, string> = {
   free: 'bg-muted text-muted-foreground',
   pro:  'bg-primary/20 text-primary border-primary/30',
-  max:  'bg-violet-500/20 text-violet-300 border-violet-500/30',
+  max:  'bg-primary/20 text-primary border-primary/30',
 }
 
 export default async function BillingPage({
