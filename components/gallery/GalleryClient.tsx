@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback, useRef } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { buttonVariants } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -67,10 +68,11 @@ function StatusBadge({ status }: { status: VideoItem['status'] }) {
 function VideoThumbnail({ video }: { video: VideoItem }) {
   if (video.thumbnail_url) {
     return (
-      <img
+      <Image
         src={video.thumbnail_url}
         alt={video.prompt}
-        className="h-full w-full object-cover"
+        fill
+        className="object-cover"
       />
     )
   }
@@ -119,12 +121,14 @@ export default function GalleryClient({ initialVideos }: { initialVideos: VideoI
     return () => clearInterval(interval)
   }, [hasProcessing, fetchVideos])
 
-  // Sync selected video on every poll update (catches status + url changes)
+  // Sync selected video on every poll update (catches status + url changes).
+  // Guard `updated !== selected` stops the loop: after setSelected(updated),
+  // the next run finds the same object reference and skips the update.
   useEffect(() => {
     if (!selected) return
     const updated = videos.find(v => v.id === selected.id)
-    if (updated) setSelected(updated)
-  }, [videos]) // intentionally excludes `selected` to avoid loop
+    if (updated && updated !== selected) setSelected(updated)
+  }, [videos, selected])
 
   const completedCount  = videos.filter(v => v.status === 'completed').length
   const failedCount     = videos.filter(v => v.status === 'failed').length
@@ -216,7 +220,7 @@ export default function GalleryClient({ initialVideos }: { initialVideos: VideoI
               onClick={() => setSelected(video)}
               className="group text-left rounded-xl border border-border bg-card ring-1 ring-foreground/5 overflow-hidden hover:ring-primary/30 hover:border-primary/30 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
-              <div className="aspect-video w-full overflow-hidden bg-muted">
+              <div className="relative aspect-video w-full overflow-hidden bg-muted">
                 <VideoThumbnail video={video} />
               </div>
               <div className="p-3 space-y-2">

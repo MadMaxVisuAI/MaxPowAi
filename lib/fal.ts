@@ -49,15 +49,14 @@ export async function createVideoTask(
 export async function createImageVideoTask(
   params: CreateImageVideoTaskParams
 ): Promise<{ request_id: string }> {
-  const { request_id } = await fal.queue.submit(VIDEO_MODELS.KLING_IMAGE_TO_VIDEO, {
-    // fal SDK maps this model to a v2 type that doesn't match the v1.6 API shape
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    input: {
-      image_url:    params.image_url,
-      duration:     String(params.duration_sec) as '5' | '10',
-      aspect_ratio: params.aspect_ratio,
-    } as any,
-  })
+  // fal SDK types for this model don't match the v1.6 API shape
+  const rawInput = {
+    image_url:    params.image_url,
+    duration:     String(params.duration_sec) as '5' | '10',
+    aspect_ratio: params.aspect_ratio,
+  }
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { request_id } = await fal.queue.submit(VIDEO_MODELS.KLING_IMAGE_TO_VIDEO, { input: rawInput as any })
   return { request_id }
 }
 

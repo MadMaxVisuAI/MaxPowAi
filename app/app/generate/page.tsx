@@ -244,6 +244,7 @@ export default function GeneratePage() {
                 >
                   {preview ? (
                     <>
+                      {/* eslint-disable-next-line @next/next/no-img-element -- data URL from FileReader, next/image doesn't support data: URLs */}
                       <img
                         src={preview}
                         alt="Preview"
