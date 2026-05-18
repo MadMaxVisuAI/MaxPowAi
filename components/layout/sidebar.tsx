@@ -7,16 +7,17 @@ export function Sidebar() {
   return (
     <aside className="hidden lg:flex flex-col w-60 shrink-0 border-r border-border bg-black h-screen sticky top-0">
       {/* Logo */}
-      <div className="flex items-center p-5 border-b border-border">
-        <Link href="/app">
+      <div className="flex items-center gap-3 p-4 border-b border-border">
+        <Link href="/app" className="flex items-center gap-3">
           <Image
             src="/logo.jpg"
             alt="MateoVisuAI"
-            width={140}
-            height={40}
-            className="h-9 w-auto object-contain"
+            width={44}
+            height={44}
+            className="h-11 w-11 object-contain rounded-xl shrink-0"
             priority
           />
+          <span className="font-bold text-sm tracking-tight leading-tight">MATT<br />VISUAI</span>
         </Link>
       </div>
 
