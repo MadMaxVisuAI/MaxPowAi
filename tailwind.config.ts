@@ -43,6 +43,11 @@ const config: Config = {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
+        fucsia: {
+          DEFAULT: "#FF1493",
+          light: "#FF69B4",
+          dark: "#C0006E",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
