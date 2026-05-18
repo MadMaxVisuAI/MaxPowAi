@@ -25,7 +25,7 @@ const FEATURES = [
   {
     icon: Clock,
     title: 'Listo en segundos',
-    description: 'Tu video se genera en 30–90 segundos. Sin esperas largas, sin colas interminables.',
+    description: 'Tu video se genera en 10 segundos. Sin esperas largas, sin colas interminables.',
   },
   {
     icon: Video,
@@ -55,7 +55,7 @@ const USE_CASES = [
 
 const STEPS = [
   { step: '01', title: 'Escribí tu prompt', description: 'Describí la escena en texto, elegí el estilo y el formato que necesitás.' },
-  { step: '02', title: 'La IA genera el video', description: 'Nuestro motor de IA convierte tu descripción en un video en 30–90 segundos.' },
+  { step: '02', title: 'La IA genera el video', description: 'Nuestro motor de IA convierte tu descripción en un video en 10 segundos.' },
   { step: '03', title: 'Descargá y publicá', description: 'Descargá en alta calidad y publicá directamente en tus redes sociales.' },
 ]
 
@@ -65,7 +65,7 @@ function Navbar() {
   return (
     <header className="fixed top-0 inset-x-0 z-50 border-b border-white/[0.06] bg-background/80 backdrop-blur-md">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="flex h-14 items-center justify-between">
+        <div className="flex h-16 items-center justify-between">
           <Link href="/" className="flex items-center gap-3">
             <Image
               src="/logo.jpg"
@@ -123,7 +123,7 @@ function Hero() {
         }}
       />
 
-      <div className="relative z-10 max-w-4xl mx-auto space-y-6">
+      <div className="relative z-10 max-w-4xl mx-auto space-y-8">
         <Badge variant="outline" className="border-primary/40 text-primary bg-primary/10 gap-1.5 px-3 py-1">
           <Sparkles className="size-3" />
           Generación de video con IA
@@ -141,7 +141,7 @@ function Hero() {
           Sin experiencia en edición. Sin software. Solo escribí, generá y publicá.
         </p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
           <Link
             href="/signup"
             className={cn(
@@ -198,16 +198,16 @@ function Hero() {
 
 function UseCases() {
   return (
-    <section className="py-16 border-y border-white/[0.04] bg-white/[0.01]">
+    <section className="py-20 border-y border-white/[0.04] bg-white/[0.01]">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <p className="text-center text-xs font-semibold uppercase tracking-widest text-muted-foreground/50 mb-8">
+        <p className="text-center text-xs font-semibold uppercase tracking-widest text-muted-foreground/50 mb-10">
           Para todo tipo de contenido
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4">
           {USE_CASES.map(({ label, description }) => (
             <div
               key={label}
-              className="flex flex-col items-center text-center gap-1.5 p-4 rounded-xl border border-white/[0.06] bg-card/30 hover:bg-card/60 transition-colors"
+              className="flex flex-col items-center text-center gap-1.5 p-5 rounded-2xl border border-white/[0.06] bg-card/30 hover:bg-card/60 transition-colors"
             >
               <span className="text-sm font-semibold">{label}</span>
               <span className="text-[11px] text-muted-foreground leading-tight">{description}</span>
@@ -221,9 +221,9 @@ function UseCases() {
 
 function Features() {
   return (
-    <section id="features" className="py-24 px-4 sm:px-6">
+    <section id="features" className="py-28 px-4 sm:px-6">
       <div className="mx-auto max-w-6xl">
-        <div className="text-center mb-16 space-y-3">
+        <div className="text-center mb-20 space-y-4">
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
             Todo lo que necesitás para crear
           </h2>
@@ -232,46 +232,14 @@ function Features() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {FEATURES.map(({ icon: Icon, title, description }) => (
             <div
               key={title}
-              className="group p-6 rounded-2xl border border-white/[0.07] bg-card/40 hover:bg-card/80 hover:border-primary/20 transition-all duration-300"
+              className="group p-7 rounded-2xl border border-white/[0.07] bg-card/40 hover:bg-card/80 hover:border-primary/20 transition-all duration-300"
             >
-              <div className="size-10 rounded-xl border border-primary/20 bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+              <div className="size-10 rounded-xl border border-primary/20 bg-primary/10 flex items-center justify-center mb-5 group-hover:bg-primary/20 transition-colors">
                 <Icon className="size-5 text-primary" />
-              </div>
-              <h3 className="font-semibold mb-1.5">{title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function HowItWorks() {
-  return (
-    <section id="how-it-works" className="py-24 px-4 sm:px-6 bg-white/[0.01] border-y border-white/[0.04]">
-      <div className="mx-auto max-w-5xl">
-        <div className="text-center mb-16 space-y-3">
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
-            Cómo funciona
-          </h2>
-          <p className="text-muted-foreground max-w-xl mx-auto">
-            Tres pasos simples para pasar de una idea a un video publicable.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {STEPS.map(({ step, title, description }, i) => (
-            <div key={step} className="relative flex flex-col items-start">
-              {i < STEPS.length - 1 && (
-                <div className="hidden md:block absolute top-5 left-[calc(50%+20px)] right-0 h-px bg-gradient-to-r from-primary/30 to-transparent" />
-              )}
-              <div className="size-10 rounded-xl border border-primary/30 bg-primary/10 flex items-center justify-center mb-4 shrink-0">
-                <span className="text-xs font-bold text-primary">{step}</span>
               </div>
               <h3 className="font-semibold mb-2">{title}</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
@@ -283,11 +251,43 @@ function HowItWorks() {
   )
 }
 
+function HowItWorks() {
+  return (
+    <section id="how-it-works" className="py-28 px-4 sm:px-6 bg-white/[0.01] border-y border-white/[0.04]">
+      <div className="mx-auto max-w-5xl">
+        <div className="text-center mb-20 space-y-4">
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+            Cómo funciona
+          </h2>
+          <p className="text-muted-foreground max-w-xl mx-auto">
+            Tres pasos simples para pasar de una idea a un video publicable.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+          {STEPS.map(({ step, title, description }, i) => (
+            <div key={step} className="relative flex flex-col items-start">
+              {i < STEPS.length - 1 && (
+                <div className="hidden md:block absolute top-5 left-[calc(50%+20px)] right-0 h-px bg-gradient-to-r from-primary/30 to-transparent" />
+              )}
+              <div className="size-10 rounded-xl border border-primary/30 bg-primary/10 flex items-center justify-center mb-5 shrink-0">
+                <span className="text-xs font-bold text-primary">{step}</span>
+              </div>
+              <h3 className="font-semibold mb-3">{title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function Pricing() {
   return (
-    <section id="pricing" className="py-24 px-4 sm:px-6">
+    <section id="pricing" className="py-28 px-4 sm:px-6">
       <div className="mx-auto max-w-5xl">
-        <div className="text-center mb-16 space-y-3">
+        <div className="text-center mb-20 space-y-4">
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
             Precios simples y transparentes
           </h2>
@@ -296,10 +296,10 @@ function Pricing() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           {/* Free */}
-          <div className="flex flex-col p-6 rounded-2xl border border-white/[0.07] bg-card/40">
-            <div className="mb-6">
+          <div className="flex flex-col p-8 rounded-2xl border border-white/[0.07] bg-card/40">
+            <div className="mb-7">
               <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
                 {PLAN_METADATA.free.name}
               </p>
@@ -326,8 +326,8 @@ function Pricing() {
           </div>
 
           {/* Pro */}
-          <div className="flex flex-col p-6 rounded-2xl border border-white/[0.07] bg-card/40">
-            <div className="mb-6">
+          <div className="flex flex-col p-8 rounded-2xl border border-white/[0.07] bg-card/40">
+            <div className="mb-7">
               <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">
                 {PLAN_METADATA.pro.name}
               </p>
@@ -354,13 +354,13 @@ function Pricing() {
           </div>
 
           {/* Max — highlighted */}
-          <div className="relative flex flex-col p-6 rounded-2xl border border-primary/40 bg-primary/5">
+          <div className="relative flex flex-col p-8 rounded-2xl border border-primary/40 bg-primary/5">
             <div className="absolute -top-3 inset-x-0 flex justify-center">
               <Badge className="bg-primary text-primary-foreground text-[11px] px-3 shadow-lg shadow-primary/30">
                 Más popular
               </Badge>
             </div>
-            <div className="mb-6">
+            <div className="mb-7">
               <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-2">
                 {PLAN_METADATA.max.name}
               </p>
@@ -425,14 +425,14 @@ function Pricing() {
 
 function CTA() {
   return (
-    <section className="py-24 px-4 sm:px-6 relative overflow-hidden">
+    <section className="py-28 px-4 sm:px-6 relative overflow-hidden">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 flex items-center justify-center"
       >
         <div className="size-[500px] rounded-full bg-primary/15 blur-[100px] opacity-60" />
       </div>
-      <div className="relative z-10 mx-auto max-w-2xl text-center space-y-6">
+      <div className="relative z-10 mx-auto max-w-2xl text-center space-y-8">
         <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
           Empezá a crear videos{' '}
           <span className="text-primary">
@@ -464,7 +464,7 @@ function CTA() {
 
 function Footer() {
   return (
-    <footer className="border-t border-white/[0.06] py-10 px-4 sm:px-6">
+    <footer className="border-t border-white/[0.06] py-12 px-4 sm:px-6">
       <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2">
           <Image src="/logo.jpg" alt="MAXPOW VISUAI" width={36} height={36} className="h-9 w-9 object-contain rounded-lg" />

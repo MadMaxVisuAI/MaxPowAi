@@ -17,7 +17,7 @@ export const PLAN_METADATA = {
   pro: {
     name: 'Pro',
     credits: 200,
-    price: '$19',
+    price: '$18',
     interval: 'mes',
     features: [
       '200 créditos / mes',
@@ -30,7 +30,7 @@ export const PLAN_METADATA = {
   max: {
     name: 'Max',
     credits: 600,
-    price: '$49',
+    price: '$48',
     interval: 'mes',
     features: [
       '600 créditos / mes',
@@ -45,7 +45,7 @@ export const PLAN_METADATA = {
 export const PACK_METADATA = {
   name: 'Pack de créditos',
   credits: 100,
-  price: '$9',
+  price: '$8',
   interval: null,
   description: 'Un único pago, sin suscripción. Los créditos no vencen.',
 } as const

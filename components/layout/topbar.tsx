@@ -13,11 +13,11 @@ export async function Topbar() {
     .single()
 
   return (
-    <header className="h-14 shrink-0 border-b border-border flex items-center justify-between px-4 lg:px-6 bg-black sticky top-0 z-10">
+    <header className="h-12 shrink-0 border-b border-white/[0.05] flex items-center justify-between px-4 lg:px-5 bg-[hsl(0,0%,5%)] sticky top-0 z-10">
       <MobileNav />
 
       <div className="ml-auto flex items-center gap-3">
-        <span className="hidden sm:block text-sm text-muted-foreground truncate max-w-[200px]">
+        <span className="hidden sm:block text-[12px] text-muted-foreground truncate max-w-[180px]">
           {user?.email}
         </span>
         <CreditsBadge initialCredits={profile?.credits ?? 0} />

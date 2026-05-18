@@ -32,13 +32,13 @@ export function SidebarNav({ onNavigate }: SidebarNavProps) {
             href={href}
             onClick={onNavigate}
             className={cn(
-              'flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors',
+              'flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] transition-colors duration-150',
               isActive
-                ? 'bg-primary/[0.12] text-primary font-medium'
-                : 'text-muted-foreground hover:text-foreground hover:bg-muted'
+                ? 'bg-primary/[0.10] text-primary font-medium'
+                : 'text-muted-foreground hover:text-foreground hover:bg-white/[0.04]'
             )}
           >
-            <Icon className={cn('h-4 w-4', isActive && 'text-primary')} />
+            <Icon className={cn('h-3.5 w-3.5 shrink-0', isActive ? 'text-primary' : 'text-muted-foreground')} />
             {label}
           </Link>
         )

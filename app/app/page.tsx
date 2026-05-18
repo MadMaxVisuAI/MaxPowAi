@@ -1,8 +1,6 @@
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
 import { buttonVariants } from '@/components/ui/button'
 import { Zap, Crown, Video, ArrowRight } from 'lucide-react'
 
@@ -19,95 +17,76 @@ export default async function DashboardPage() {
 
   const firstName = user.email?.split('@')[0] ?? 'usuario'
 
+  const stats = [
+    {
+      icon: Zap,
+      label: 'Créditos disponibles',
+      value: profile?.credits ?? 0,
+      sub: '1 crédito = 1 video',
+    },
+    {
+      icon: Crown,
+      label: 'Plan actual',
+      value: (profile?.plan ?? 'free').charAt(0).toUpperCase() + (profile?.plan ?? 'free').slice(1),
+      sub: profile?.plan === 'free' ? 'Upgradea para más créditos' : 'Plan activo',
+    },
+    {
+      icon: Video,
+      label: 'Videos generados',
+      value: videoCount ?? 0,
+      sub: 'En total',
+    },
+  ]
+
   return (
-    <div className="space-y-8 max-w-4xl">
+    <div className="max-w-3xl space-y-10">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">
-          Bienvenido, {firstName}
+        <h1 className="text-[26px] font-bold tracking-[-0.03em]">
+          Hola, {firstName}
         </h1>
-        <p className="text-muted-foreground mt-1">
-          Aquí está el resumen de tu cuenta.
+        <p className="text-[14px] text-muted-foreground mt-1">
+          Resumen de tu cuenta
         </p>
       </div>
 
       {/* Stats */}
-      <div className="grid gap-4 sm:grid-cols-3">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Créditos disponibles
-            </CardTitle>
-            <Zap className="h-4 w-4 text-primary" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-bold tabular-nums">
-              {profile?.credits ?? 0}
-            </div>
-            <p className="text-xs text-muted-foreground mt-1">
-              1 crédito = 1 video generado
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Plan actual
-            </CardTitle>
-            <Crown className="h-4 w-4 text-primary" />
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-baseline gap-2">
-              <div className="text-3xl font-bold capitalize">
-                {profile?.plan ?? 'free'}
+      <div className="grid gap-3 sm:grid-cols-3">
+        {stats.map(({ icon: Icon, label, value, sub }) => (
+          <div
+            key={label}
+            className="flex flex-col gap-3 p-5 rounded-2xl border border-white/[0.06] bg-[hsl(0,0%,9%)]"
+          >
+            <div className="flex items-center justify-between">
+              <p className="text-[12px] text-muted-foreground font-medium">{label}</p>
+              <div className="size-7 rounded-lg bg-primary/[0.08] border border-primary/15 flex items-center justify-center">
+                <Icon className="size-3.5 text-primary" />
               </div>
-              <Badge variant="secondary" className="capitalize text-xs">
-                {profile?.plan ?? 'free'}
-              </Badge>
             </div>
-            <p className="text-xs text-muted-foreground mt-1">
-              {profile?.plan === 'free'
-                ? 'Upgradea para más créditos'
-                : 'Plan activo'}
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Videos generados
-            </CardTitle>
-            <Video className="h-4 w-4 text-primary" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-3xl font-bold tabular-nums">
-              {videoCount ?? 0}
+            <div>
+              <p className="text-[32px] font-bold tracking-[-0.04em] leading-none">{value}</p>
+              <p className="text-[12px] text-muted-foreground mt-1.5">{sub}</p>
             </div>
-            <p className="text-xs text-muted-foreground mt-1">En total</p>
-          </CardContent>
-        </Card>
+          </div>
+        ))}
       </div>
 
       {/* CTA */}
-      <Card className="border-primary/20 bg-primary/5">
-        <CardContent className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-6">
-          <div>
-            <h3 className="font-semibold">¿Listo para crear tu primer video?</h3>
-            <p className="text-sm text-muted-foreground mt-0.5">
-              Describí lo que querés y la IA lo genera en segundos.
-            </p>
-          </div>
-          <Link
-            href="/app/generate"
-            className={buttonVariants({ className: 'shrink-0' })}
-          >
-            Generar ahora
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </CardContent>
-      </Card>
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 p-6 rounded-2xl border border-primary/20 bg-primary/[0.04]">
+        <div>
+          <p className="text-[15px] font-semibold tracking-[-0.01em]">¿Listo para crear tu primer video?</p>
+          <p className="text-[13px] text-muted-foreground mt-1">
+            Describí lo que imaginás y la IA lo genera en segundos.
+          </p>
+        </div>
+        <Link
+          href="/app/generate"
+          className={buttonVariants({ size: 'sm', className: 'shrink-0 h-9 px-5 text-[13px] rounded-xl gap-1.5 shadow-md shadow-primary/20' })}
+        >
+          Generar ahora
+          <ArrowRight className="size-3.5" />
+        </Link>
+      </div>
     </div>
   )
 }

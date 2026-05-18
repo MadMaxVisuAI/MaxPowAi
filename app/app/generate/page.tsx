@@ -3,8 +3,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 import {
   Loader2, Zap, Download, Video, CheckCircle2, AlertCircle,
@@ -128,210 +126,202 @@ export default function GeneratePage() {
   }
 
   return (
-    <div className="max-w-2xl space-y-6">
+    <div className="max-w-xl space-y-8">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Generar video</h1>
-        <p className="text-muted-foreground mt-1">
+        <h1 className="text-[26px] font-bold tracking-[-0.03em]">Generar video</h1>
+        <p className="text-[14px] text-muted-foreground mt-1">
           Convertí texto en video con IA.
         </p>
       </div>
 
       {/* Form */}
-      <Card>
-        <CardContent className="p-6">
-          <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-6">
 
-            {/* Text prompt */}
-            <div className="space-y-1.5">
-              <label className="text-sm font-medium">Prompt</label>
-              <Textarea
-                value={prompt}
-                onChange={e => setPrompt(e.target.value)}
-                placeholder="Ej: Producto de skincare girando sobre mármol blanco, luz suave, cámara lenta, estilo luxury..."
-                className="min-h-28 resize-none"
+        {/* Prompt */}
+        <div className="space-y-2">
+          <label className="text-[13px] font-medium text-muted-foreground">Prompt</label>
+          <Textarea
+            value={prompt}
+            onChange={e => setPrompt(e.target.value)}
+            placeholder="Producto de skincare girando sobre mármol blanco, luz suave, cámara lenta, estilo luxury..."
+            className="min-h-[120px] resize-none bg-[hsl(0,0%,9%)] border-white/[0.07] rounded-2xl text-[14px] placeholder:text-muted-foreground/40 focus-visible:ring-primary/30 focus-visible:border-primary/30 transition-colors"
+            disabled={isLoading}
+            maxLength={500}
+          />
+          <p className="text-[11px] text-muted-foreground/40 text-right">{prompt.length} / 500</p>
+        </div>
+
+        {/* Model */}
+        <div className="space-y-2">
+          <label className="text-[13px] font-medium text-muted-foreground">Modelo</label>
+          <div className="grid grid-cols-2 gap-2.5">
+            {(['standard', 'pro'] as const).map(m => (
+              <button
+                key={m}
+                type="button"
+                onClick={() => setTier(m)}
                 disabled={isLoading}
-                maxLength={500}
-              />
-              <p className="text-xs text-muted-foreground text-right">{prompt.length} / 500</p>
-            </div>
-
-            {/* Model selector */}
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Modelo</label>
-              <div className="grid grid-cols-2 gap-3">
-                {(['standard', 'pro'] as const).map(m => (
-                  <button
-                    key={m}
-                    type="button"
-                    onClick={() => setTier(m)}
-                    disabled={isLoading}
-                    className={cn(
-                      'rounded-lg border p-3 text-left transition-colors disabled:pointer-events-none disabled:opacity-50',
-                      tier === m
-                        ? 'border-primary bg-accent'
-                        : 'border-border bg-card hover:bg-muted/40'
-                    )}
-                  >
-                    <div className="flex items-center justify-between mb-1">
-                      <span className="text-sm font-semibold">
-                        {m === 'standard' ? 'v2.1 Standard' : 'v2.1 Pro'}
-                      </span>
-                      {m === 'pro' && (
-                        <Badge variant="default" className="text-[10px] px-1.5 h-4">PRO</Badge>
-                      )}
-                    </div>
-                    <p className="text-xs text-muted-foreground">
-                      {m === 'standard' ? 'Rápido, ideal para prototipos' : 'Mayor detalle y calidad visual'}
-                    </p>
-                    <p className="text-xs font-semibold text-primary mt-2">
-                      {TEXT_CREDIT_TABLE[m][duration]} créditos / video
-                    </p>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Duration + Aspect ratio */}
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <label className="text-sm font-medium">Duración</label>
-                <div className="flex gap-2">
-                  {([5, 10] as const).map(d => (
-                    <button
-                      key={d}
-                      type="button"
-                      onClick={() => setDuration(d)}
-                      disabled={isLoading}
-                      className={cn(
-                        'flex-1 rounded-lg border py-2 text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50',
-                        duration === d
-                          ? 'border-primary bg-accent text-accent-foreground'
-                          : 'border-border bg-card text-muted-foreground hover:bg-muted/40'
-                      )}
-                    >
-                      {d}s
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-sm font-medium">Aspecto</label>
-                <div className="flex gap-1.5">
-                  {(['16:9', '9:16', '1:1'] as const).map(ar => (
-                    <button
-                      key={ar}
-                      type="button"
-                      onClick={() => setAspect(ar)}
-                      disabled={isLoading}
-                      className={cn(
-                        'flex-1 rounded-lg border py-2 text-xs font-medium transition-colors disabled:pointer-events-none disabled:opacity-50',
-                        aspect === ar
-                          ? 'border-primary bg-accent text-accent-foreground'
-                          : 'border-border bg-card text-muted-foreground hover:bg-muted/40'
-                      )}
-                    >
-                      {ar}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Submit row */}
-            <div className="flex items-center justify-between pt-2 border-t border-border">
-              <div className="flex items-center gap-1.5 text-sm">
-                <Zap className="h-4 w-4 text-primary" />
-                <span className="text-muted-foreground">Costo:</span>
-                <strong className="tabular-nums">{credits} créditos</strong>
-              </div>
-              <Button type="submit" disabled={!canSubmit} size="lg">
-                {isLoading ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                    Generando...
-                  </>
-                ) : (
-                  <>
-                    <Video className="h-4 w-4" />
-                    Generar — {credits} créditos
-                  </>
+                className={cn(
+                  'rounded-2xl border p-4 text-left transition-all duration-150 disabled:pointer-events-none disabled:opacity-40',
+                  tier === m
+                    ? 'border-primary/40 bg-primary/[0.06]'
+                    : 'border-white/[0.06] bg-[hsl(0,0%,9%)] hover:border-white/[0.10]'
                 )}
-              </Button>
+              >
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-[13px] font-semibold tracking-[-0.01em]">
+                    {m === 'standard' ? 'Standard' : 'Pro'}
+                  </span>
+                  {m === 'pro' && (
+                    <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-primary/[0.12] text-primary">PRO</span>
+                  )}
+                </div>
+                <p className="text-[11px] text-muted-foreground">
+                  {m === 'standard' ? 'Rápido, ideal para prototipos' : 'Mayor detalle y calidad visual'}
+                </p>
+                <p className="text-[12px] font-semibold text-primary mt-2.5">
+                  {TEXT_CREDIT_TABLE[m][duration]} créditos
+                </p>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Duration + Aspect */}
+        <div className="grid grid-cols-2 gap-4">
+          <div className="space-y-2">
+            <label className="text-[13px] font-medium text-muted-foreground">Duración</label>
+            <div className="flex gap-2">
+              {([5, 10] as const).map(d => (
+                <button
+                  key={d}
+                  type="button"
+                  onClick={() => setDuration(d)}
+                  disabled={isLoading}
+                  className={cn(
+                    'flex-1 rounded-xl border py-2 text-[13px] font-medium transition-all duration-150 disabled:pointer-events-none disabled:opacity-40',
+                    duration === d
+                      ? 'border-primary/40 bg-primary/[0.06] text-foreground'
+                      : 'border-white/[0.06] bg-[hsl(0,0%,9%)] text-muted-foreground hover:border-white/[0.10]'
+                  )}
+                >
+                  {d}s
+                </button>
+              ))}
             </div>
-          </form>
-        </CardContent>
-      </Card>
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-[13px] font-medium text-muted-foreground">Aspecto</label>
+            <div className="flex gap-1.5">
+              {(['16:9', '9:16', '1:1'] as const).map(ar => (
+                <button
+                  key={ar}
+                  type="button"
+                  onClick={() => setAspect(ar)}
+                  disabled={isLoading}
+                  className={cn(
+                    'flex-1 rounded-xl border py-2 text-[11px] font-medium transition-all duration-150 disabled:pointer-events-none disabled:opacity-40',
+                    aspect === ar
+                      ? 'border-primary/40 bg-primary/[0.06] text-foreground'
+                      : 'border-white/[0.06] bg-[hsl(0,0%,9%)] text-muted-foreground hover:border-white/[0.10]'
+                  )}
+                >
+                  {ar}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Submit */}
+        <div className="flex items-center justify-between pt-1">
+          <div className="flex items-center gap-1.5 text-[13px]">
+            <Zap className="h-3.5 w-3.5 text-primary" />
+            <span className="text-muted-foreground">Costo:</span>
+            <strong className="tabular-nums">{credits} créditos</strong>
+          </div>
+          <Button
+            type="submit"
+            disabled={!canSubmit}
+            className="h-10 px-6 text-[13px] font-semibold rounded-2xl shadow-lg shadow-primary/20 gap-2"
+          >
+            {isLoading ? (
+              <>
+                <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                Generando...
+              </>
+            ) : (
+              <>
+                <Video className="h-3.5 w-3.5" />
+                Generar — {credits} créditos
+              </>
+            )}
+          </Button>
+        </div>
+      </form>
 
       {/* Generating indicator */}
       {isLoading && (
-        <Card className="border-primary/20 bg-accent/20">
-          <CardContent className="p-5">
-            <div className="flex items-center gap-4">
-              <div className="relative size-10 shrink-0">
-                <div className="absolute inset-0 rounded-full border-2 border-primary/20 border-t-primary animate-spin" />
-                <Video className="absolute inset-0 m-auto h-4 w-4 text-primary" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium">Tu video se está generando</p>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  {phase === 'submitting'
-                    ? 'Enviando a la IA...'
-                    : 'Esto toma 30–90 segundos. No cerrés esta página.'}
-                </p>
-              </div>
-              {phase === 'polling' && (
-                <div className="flex gap-1 shrink-0">
-                  {[0, 1, 2].map(i => (
-                    <span
-                      key={i}
-                      className="h-1.5 w-1.5 rounded-full bg-primary animate-bounce"
-                      style={{ animationDelay: `${i * 150}ms` }}
-                    />
-                  ))}
-                </div>
-              )}
+        <div className="flex items-center gap-4 p-5 rounded-2xl border border-primary/15 bg-primary/[0.04]">
+          <div className="relative size-9 shrink-0">
+            <div className="absolute inset-0 rounded-full border-2 border-primary/15 border-t-primary animate-spin" />
+            <Video className="absolute inset-0 m-auto h-3.5 w-3.5 text-primary" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <p className="text-[13px] font-medium">Tu video se está generando</p>
+            <p className="text-[12px] text-muted-foreground mt-0.5">
+              {phase === 'submitting'
+                ? 'Enviando a la IA...'
+                : 'Esto toma 10 segundos. No cerrés esta página.'}
+            </p>
+          </div>
+          {phase === 'polling' && (
+            <div className="flex gap-1 shrink-0">
+              {[0, 1, 2].map(i => (
+                <span
+                  key={i}
+                  className="h-1.5 w-1.5 rounded-full bg-primary animate-bounce"
+                  style={{ animationDelay: `${i * 150}ms` }}
+                />
+              ))}
             </div>
-          </CardContent>
-        </Card>
+          )}
+        </div>
       )}
 
       {/* Error */}
       {phase === 'error' && error && (
-        <Card className="border-destructive/30 bg-destructive/5">
-          <CardContent className="p-4 flex items-start gap-3">
-            <AlertCircle className="h-4 w-4 text-destructive shrink-0 mt-0.5" />
-            <p className="text-sm">{error}</p>
-          </CardContent>
-        </Card>
+        <div className="flex items-start gap-3 p-4 rounded-2xl border border-destructive/20 bg-destructive/[0.04]">
+          <AlertCircle className="h-4 w-4 text-destructive shrink-0 mt-0.5" />
+          <p className="text-[13px]">{error}</p>
+        </div>
       )}
 
       {/* Result */}
       {phase === 'done' && result?.video_url && (
-        <Card className="border-primary/20">
-          <CardHeader className="pb-2">
-            <div className="flex items-center justify-between">
-              <CardTitle className="text-base flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-primary" />
-                ¡Video listo!
-              </CardTitle>
-              <a
-                href={result.video_url}
-                download
-                target="_blank"
-                rel="noopener noreferrer"
-                className={cn(buttonVariants({ variant: 'outline', size: 'sm' }))}
-              >
-                <Download className="h-4 w-4" />
-                Descargar
-              </a>
+        <div className="rounded-2xl border border-white/[0.07] bg-[hsl(0,0%,9%)] overflow-hidden">
+          <div className="flex items-center justify-between px-5 py-4 border-b border-white/[0.05]">
+            <div className="flex items-center gap-2 text-[14px] font-semibold">
+              <CheckCircle2 className="h-4 w-4 text-primary" />
+              ¡Video listo!
             </div>
-          </CardHeader>
-          <CardContent>
+            <a
+              href={result.video_url}
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'h-8 px-3 text-[12px] rounded-xl gap-1.5')}
+            >
+              <Download className="h-3.5 w-3.5" />
+              Descargar
+            </a>
+          </div>
+          <div className="p-4">
             <div
               className={cn(
-                'overflow-hidden rounded-lg bg-black',
+                'overflow-hidden rounded-xl bg-black',
                 ASPECT_CONTAINER[result.aspect_ratio ?? '16:9']
               )}
             >
@@ -344,8 +334,8 @@ export default function GeneratePage() {
                 className="h-full w-full object-contain"
               />
             </div>
-          </CardContent>
-        </Card>
+          </div>
+        </div>
       )}
     </div>
   )
