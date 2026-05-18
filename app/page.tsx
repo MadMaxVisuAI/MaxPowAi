@@ -75,7 +75,7 @@ function Navbar() {
               className="h-13 w-13 object-contain rounded-xl"
               priority
             />
-            <span className="font-bold text-base tracking-tight">MATEO VISUAI</span>
+            <span className="font-bold text-base tracking-tight">MateoVisuAi</span>
           </Link>
           <nav className="hidden md:flex items-center gap-6 text-sm text-muted-foreground">
             <a href="#features" className="hover:text-foreground transition-colors">Features</a>
@@ -468,7 +468,7 @@ function Footer() {
       <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2">
           <Image src="/logo.jpg" alt="MateoVisuAI" width={36} height={36} className="h-9 w-9 object-contain rounded-lg" />
-          <span className="text-sm font-bold tracking-tight">MATEO VISUAI</span>
+          <span className="text-sm font-bold tracking-tight">MateoVisuAi</span>
         </Link>
         <div className="flex items-center gap-6 text-xs text-muted-foreground">
           <Link href="/pricing" className="hover:text-foreground transition-colors">Precios</Link>

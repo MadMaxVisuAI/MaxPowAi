@@ -17,7 +17,7 @@ export function Sidebar() {
             className="h-11 w-11 object-contain rounded-xl shrink-0"
             priority
           />
-          <span className="font-bold text-sm tracking-tight leading-tight">MATEO<br />VISUAI</span>
+          <span className="font-bold text-sm tracking-tight leading-tight">MateoVisuAi</span>
         </Link>
       </div>
 
