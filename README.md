@@ -1,4 +1,4 @@
-# MateoVisuAI
+# MAXPOW VISUAI
 
 SaaS de generación de video con IA. Genera videos increíbles en segundos.
 

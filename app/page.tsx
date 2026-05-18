@@ -69,13 +69,13 @@ function Navbar() {
           <Link href="/" className="flex items-center gap-3">
             <Image
               src="/logo.jpg"
-              alt="MateoVisuAI"
+              alt="MAXPOW VISUAI"
               width={52}
               height={52}
               className="h-13 w-13 object-contain rounded-xl"
               priority
             />
-            <span className="font-bold text-base tracking-tight">MateoVisuAi</span>
+            <span className="font-bold text-base tracking-tight">MAXPOW VISUAI</span>
           </Link>
           <nav className="hidden md:flex items-center gap-6 text-sm text-muted-foreground">
             <a href="#features" className="hover:text-foreground transition-colors">Features</a>
@@ -467,8 +467,8 @@ function Footer() {
     <footer className="border-t border-white/[0.06] py-10 px-4 sm:px-6">
       <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2">
-          <Image src="/logo.jpg" alt="MateoVisuAI" width={36} height={36} className="h-9 w-9 object-contain rounded-lg" />
-          <span className="text-sm font-bold tracking-tight">MateoVisuAi</span>
+          <Image src="/logo.jpg" alt="MAXPOW VISUAI" width={36} height={36} className="h-9 w-9 object-contain rounded-lg" />
+          <span className="text-sm font-bold tracking-tight">MAXPOW VISUAI</span>
         </Link>
         <div className="flex items-center gap-6 text-xs text-muted-foreground">
           <Link href="/pricing" className="hover:text-foreground transition-colors">Precios</Link>
@@ -476,7 +476,7 @@ function Footer() {
           <Link href="/signup" className="hover:text-foreground transition-colors">Registrarse</Link>
         </div>
         <p className="text-xs text-muted-foreground">
-          © {new Date().getFullYear()} MateoVisuAI. Todos los derechos reservados.
+          © {new Date().getFullYear()} MAXPOW VISUAI. Todos los derechos reservados.
         </p>
       </div>
     </footer>

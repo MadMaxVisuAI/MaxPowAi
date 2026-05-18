@@ -15,7 +15,7 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "MateoVisuAI — Generación de Video con IA",
+  title: "MAXPOW VISUAI — Generación de Video con IA",
   description: "Convertí cualquier idea en un video impresionante en segundos con IA.",
   icons: {
     icon: "/logo.jpg",

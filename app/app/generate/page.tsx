@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 import {
-  Loader2, Zap, Download, Video, CheckCircle2, AlertCircle, ImageUp, X,
+  Loader2, Zap, Download, Video, CheckCircle2, AlertCircle,
 } from 'lucide-react'
 
 const KLING_STANDARD = 'fal-ai/kling-video/v2.1/standard/text-to-video'
@@ -18,9 +18,6 @@ const TEXT_CREDIT_TABLE = {
   pro:      { 5: 30, 10: 60 },
 } as const
 
-const IMAGE_CREDIT_TABLE = { 5: 15, 10: 30 } as const
-
-type Mode        = 'text' | 'image'
 type Tier        = 'standard' | 'pro'
 type Duration    = 5 | 10
 type AspectRatio = '16:9' | '9:16' | '1:1'
@@ -41,10 +38,7 @@ const ASPECT_CONTAINER: Record<AspectRatio, string> = {
 }
 
 export default function GeneratePage() {
-  const [mode,     setMode]     = useState<Mode>('text')
   const [prompt,   setPrompt]   = useState('')
-  const [image,    setImage]    = useState<File | null>(null)
-  const [preview,  setPreview]  = useState<string | null>(null)
   const [tier,     setTier]     = useState<Tier>('standard')
   const [duration, setDuration] = useState<Duration>(5)
   const [aspect,   setAspect]   = useState<AspectRatio>('16:9')
@@ -52,13 +46,12 @@ export default function GeneratePage() {
   const [error,    setError]    = useState<string | null>(null)
   const [result,   setResult]   = useState<VideoResult | null>(null)
 
-  const fileRef = useRef<HTMLInputElement>(null)
   const pollingRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const timeoutRef = useRef<ReturnType<typeof setTimeout>  | null>(null)
 
-  const credits   = mode === 'image' ? IMAGE_CREDIT_TABLE[duration] : TEXT_CREDIT_TABLE[tier][duration]
+  const credits   = TEXT_CREDIT_TABLE[tier][duration]
   const isLoading = phase === 'submitting' || phase === 'polling'
-  const canSubmit = !isLoading && (mode === 'text' ? prompt.trim().length > 0 : image !== null)
+  const canSubmit = !isLoading && prompt.trim().length > 0
 
   useEffect(() => {
     return () => {
@@ -66,37 +59,6 @@ export default function GeneratePage() {
       if (timeoutRef.current) clearTimeout(timeoutRef.current)
     }
   }, [])
-
-  function handleModeChange(next: Mode) {
-    if (next === mode || isLoading) return
-    setMode(next)
-    setPhase('idle')
-    setError(null)
-    setResult(null)
-  }
-
-  function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0]
-    if (!file) return
-    if (!['image/jpeg', 'image/png'].includes(file.type)) {
-      setError('Solo se aceptan archivos JPG o PNG.')
-      return
-    }
-    if (file.size > 10 * 1024 * 1024) {
-      setError('La imagen supera los 10MB.')
-      return
-    }
-    setError(null)
-    setImage(file)
-    setPreview(URL.createObjectURL(file))
-  }
-
-  function clearImage() {
-    setImage(null)
-    if (preview) URL.revokeObjectURL(preview)
-    setPreview(null)
-    if (fileRef.current) fileRef.current.value = ''
-  }
 
   function stopPolling() {
     if (pollingRef.current) { clearInterval(pollingRef.current); pollingRef.current = null }
@@ -136,26 +98,16 @@ export default function GeneratePage() {
     setPhase('submitting')
 
     try {
-      let res: Response
-
-      if (mode === 'text') {
-        res = await fetch('/api/generate-video', {
-          method:  'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            prompt:       prompt.trim(),
-            model:        tier === 'pro' ? KLING_PRO : KLING_STANDARD,
-            duration_sec: duration,
-            aspect_ratio: aspect,
-          }),
-        })
-      } else {
-        const fd = new FormData()
-        fd.append('image', image!)
-        fd.append('duration_sec', String(duration))
-        fd.append('aspect_ratio', aspect)
-        res = await fetch('/api/generate-image-video', { method: 'POST', body: fd })
-      }
+      const res = await fetch('/api/generate-video', {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          prompt:       prompt.trim(),
+          model:        tier === 'pro' ? KLING_PRO : KLING_STANDARD,
+          duration_sec: duration,
+          aspect_ratio: aspect,
+        }),
+      })
 
       const data = await res.json()
       if (!res.ok) {
@@ -181,7 +133,7 @@ export default function GeneratePage() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Generar video</h1>
         <p className="text-muted-foreground mt-1">
-          Convertí texto o imágenes en video con IA.
+          Convertí texto en video con IA.
         </p>
       </div>
 
@@ -190,134 +142,55 @@ export default function GeneratePage() {
         <CardContent className="p-6">
           <form onSubmit={handleSubmit} className="space-y-6">
 
-            {/* Mode tabs */}
-            <div className="flex gap-1 rounded-lg bg-muted p-1">
-              {(['text', 'image'] as const).map(m => (
-                <button
-                  key={m}
-                  type="button"
-                  onClick={() => handleModeChange(m)}
-                  disabled={isLoading}
-                  className={cn(
-                    'flex-1 rounded-md px-4 py-2 text-sm font-medium transition-colors disabled:pointer-events-none',
-                    mode === m
-                      ? 'bg-card text-foreground shadow-sm'
-                      : 'text-muted-foreground hover:text-foreground'
-                  )}
-                >
-                  {m === 'text' ? 'Texto a Video' : 'Foto a Video'}
-                </button>
-              ))}
+            {/* Text prompt */}
+            <div className="space-y-1.5">
+              <label className="text-sm font-medium">Prompt</label>
+              <Textarea
+                value={prompt}
+                onChange={e => setPrompt(e.target.value)}
+                placeholder="Ej: Producto de skincare girando sobre mármol blanco, luz suave, cámara lenta, estilo luxury..."
+                className="min-h-28 resize-none"
+                disabled={isLoading}
+                maxLength={500}
+              />
+              <p className="text-xs text-muted-foreground text-right">{prompt.length} / 500</p>
             </div>
 
-            {/* Text prompt */}
-            {mode === 'text' && (
-              <div className="space-y-1.5">
-                <label className="text-sm font-medium">Prompt</label>
-                <Textarea
-                  value={prompt}
-                  onChange={e => setPrompt(e.target.value)}
-                  placeholder="Ej: Producto de skincare girando sobre mármol blanco, luz suave, cámara lenta, estilo luxury..."
-                  className="min-h-28 resize-none"
-                  disabled={isLoading}
-                  maxLength={500}
-                />
-                <p className="text-xs text-muted-foreground text-right">{prompt.length} / 500</p>
-              </div>
-            )}
-
-            {/* Image upload */}
-            {mode === 'image' && (
-              <div className="space-y-1.5">
-                <label className="text-sm font-medium">Imagen</label>
-                <div
-                  role="button"
-                  tabIndex={image ? -1 : 0}
-                  onClick={() => !image && fileRef.current?.click()}
-                  onKeyDown={e => { if (e.key === 'Enter' && !image) fileRef.current?.click() }}
-                  className={cn(
-                    'relative flex flex-col items-center justify-center gap-3 rounded-lg border-2 border-dashed transition-colors min-h-44',
-                    image
-                      ? 'border-primary/30 cursor-default'
-                      : 'border-border cursor-pointer hover:border-primary/40 hover:bg-muted/10'
-                  )}
-                >
-                  {preview ? (
-                    <>
-                      {/* eslint-disable-next-line @next/next/no-img-element -- data URL from FileReader, next/image doesn't support data: URLs */}
-                      <img
-                        src={preview}
-                        alt="Preview"
-                        className="max-h-60 w-full object-contain rounded-md p-2"
-                      />
-                      <button
-                        type="button"
-                        onClick={e => { e.stopPropagation(); clearImage() }}
-                        disabled={isLoading}
-                        className="absolute top-2 right-2 rounded-md bg-black/70 p-1.5 hover:bg-black transition-colors disabled:pointer-events-none"
-                        aria-label="Quitar imagen"
-                      >
-                        <X className="h-3 w-3 text-white" />
-                      </button>
-                    </>
-                  ) : (
-                    <>
-                      <ImageUp className="h-8 w-8 text-muted-foreground/40" />
-                      <div className="text-center">
-                        <p className="text-sm font-medium">Subí una imagen</p>
-                        <p className="text-xs text-muted-foreground mt-0.5">JPG o PNG · Máx. 10MB</p>
-                      </div>
-                    </>
-                  )}
-                </div>
-                <input
-                  ref={fileRef}
-                  type="file"
-                  accept="image/jpeg,image/png"
-                  className="hidden"
-                  onChange={handleFileChange}
-                  disabled={isLoading}
-                />
-              </div>
-            )}
-
-            {/* Model selector — text mode only */}
-            {mode === 'text' && (
-              <div className="space-y-2">
-                <label className="text-sm font-medium">Modelo</label>
-                <div className="grid grid-cols-2 gap-3">
-                  {(['standard', 'pro'] as const).map(m => (
-                    <button
-                      key={m}
-                      type="button"
-                      onClick={() => setTier(m)}
-                      disabled={isLoading}
-                      className={cn(
-                        'rounded-lg border p-3 text-left transition-colors disabled:pointer-events-none disabled:opacity-50',
-                        tier === m
-                          ? 'border-primary bg-accent'
-                          : 'border-border bg-card hover:bg-muted/40'
+            {/* Model selector */}
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Modelo</label>
+              <div className="grid grid-cols-2 gap-3">
+                {(['standard', 'pro'] as const).map(m => (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => setTier(m)}
+                    disabled={isLoading}
+                    className={cn(
+                      'rounded-lg border p-3 text-left transition-colors disabled:pointer-events-none disabled:opacity-50',
+                      tier === m
+                        ? 'border-primary bg-accent'
+                        : 'border-border bg-card hover:bg-muted/40'
+                    )}
+                  >
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-sm font-semibold">
+                        {m === 'standard' ? 'v2.1 Standard' : 'v2.1 Pro'}
+                      </span>
+                      {m === 'pro' && (
+                        <Badge variant="default" className="text-[10px] px-1.5 h-4">PRO</Badge>
                       )}
-                    >
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="text-sm font-semibold">
-                          {m === 'standard' ? 'v2.1 Standard' : 'v2.1 Pro'}
-                        </span>
-                        {m === 'pro' && (
-                          <Badge variant="default" className="text-[10px] px-1.5 h-4">PRO</Badge>
-                        )}
-                      </div>
-                      <p className="text-xs text-muted-foreground">
-                        {m === 'standard' ? 'Rápido, ideal para prototipos' : 'Mayor detalle y calidad visual'}
-                      </p>
-                      <p className="text-xs font-semibold text-primary mt-2">
-                        {TEXT_CREDIT_TABLE[m][duration]} créditos / video
-                      </p>
-                    </button>
-                  ))}
-                </div>
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      {m === 'standard' ? 'Rápido, ideal para prototipos' : 'Mayor detalle y calidad visual'}
+                    </p>
+                    <p className="text-xs font-semibold text-primary mt-2">
+                      {TEXT_CREDIT_TABLE[m][duration]} créditos / video
+                    </p>
+                  </button>
+                ))}
               </div>
-            )}
+            </div>
 
             {/* Duration + Aspect ratio */}
             <div className="grid grid-cols-2 gap-4">

@@ -11,13 +11,13 @@ export function Sidebar() {
         <Link href="/app" className="flex items-center gap-3">
           <Image
             src="/logo.jpg"
-            alt="MateoVisuAI"
+            alt="MAXPOW VISUAI"
             width={44}
             height={44}
             className="h-11 w-11 object-contain rounded-xl shrink-0"
             priority
           />
-          <span className="font-bold text-sm tracking-tight leading-tight">MateoVisuAi</span>
+          <span className="font-bold text-sm tracking-tight leading-tight">MAXPOW VISUAI</span>
         </Link>
       </div>
 

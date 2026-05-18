@@ -50,7 +50,7 @@ export default function LoginPage() {
     <div className="flex min-h-screen items-center justify-center px-4 bg-black">
       <Card className="w-full max-w-sm">
         <CardHeader className="space-y-1 text-center">
-          <CardTitle className="text-2xl font-bold tracking-tight">MateoVisuAI</CardTitle>
+          <CardTitle className="text-2xl font-bold tracking-tight">MAXPOW VISUAI</CardTitle>
           <CardDescription>Iniciá sesión en tu cuenta</CardDescription>
         </CardHeader>
 
