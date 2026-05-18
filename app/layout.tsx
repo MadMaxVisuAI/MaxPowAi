@@ -16,7 +16,11 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   title: "MateoVisuAI — Generación de Video con IA",
-  description: "Generate stunning AI videos in seconds",
+  description: "Convertí cualquier idea en un video impresionante en segundos con IA.",
+  icons: {
+    icon: "/logo.png",
+    apple: "/logo.png",
+  },
 };
 
 export default function RootLayout({

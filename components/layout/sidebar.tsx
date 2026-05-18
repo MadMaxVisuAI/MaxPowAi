@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Zap } from 'lucide-react'
+import Image from 'next/image'
 import { SidebarNav } from './sidebar-nav'
 import LogoutButton from '@/components/logout-button'
 
@@ -7,12 +7,16 @@ export function Sidebar() {
   return (
     <aside className="hidden lg:flex flex-col w-60 shrink-0 border-r border-border bg-black h-screen sticky top-0">
       {/* Logo */}
-      <div className="flex items-center gap-2 p-6 border-b border-border">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
-          <Zap className="h-4 w-4 text-primary-foreground" />
-        </div>
-        <Link href="/app" className="text-base font-bold text-foreground tracking-tight">
-          MateoVisuAI
+      <div className="flex items-center p-5 border-b border-border">
+        <Link href="/app">
+          <Image
+            src="/logo.png"
+            alt="MateoVisuAI"
+            width={140}
+            height={40}
+            className="h-9 w-auto object-contain"
+            priority
+          />
         </Link>
       </div>
 
