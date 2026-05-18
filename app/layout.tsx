@@ -18,8 +18,8 @@ export const metadata: Metadata = {
   title: "MateoVisuAI — Generación de Video con IA",
   description: "Convertí cualquier idea en un video impresionante en segundos con IA.",
   icons: {
-    icon: "/logo.png",
-    apple: "/logo.png",
+    icon: "/logo.jpg",
+    apple: "/logo.jpg",
   },
 };
 

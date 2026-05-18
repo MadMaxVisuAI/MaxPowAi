@@ -10,7 +10,7 @@ export function Sidebar() {
       <div className="flex items-center p-5 border-b border-border">
         <Link href="/app">
           <Image
-            src="/logo.png"
+            src="/logo.jpg"
             alt="MateoVisuAI"
             width={140}
             height={40}

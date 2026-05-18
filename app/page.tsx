@@ -68,7 +68,7 @@ function Navbar() {
         <div className="flex h-14 items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
             <Image
-              src="/logo.png"
+              src="/logo.jpg"
               alt="MateoVisuAI"
               width={120}
               height={36}
@@ -466,7 +466,7 @@ function Footer() {
     <footer className="border-t border-white/[0.06] py-10 px-4 sm:px-6">
       <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4">
         <Link href="/" className="flex items-center">
-          <Image src="/logo.png" alt="MateoVisuAI" width={100} height={30} className="h-7 w-auto object-contain" />
+          <Image src="/logo.jpg" alt="MateoVisuAI" width={100} height={30} className="h-7 w-auto object-contain" />
         </Link>
         <div className="flex items-center gap-6 text-xs text-muted-foreground">
           <Link href="/pricing" className="hover:text-foreground transition-colors">Precios</Link>
